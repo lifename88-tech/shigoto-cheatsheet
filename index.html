@@ -8,142 +8,156 @@
 <meta name="description" content="AIに渡す設定文と、仕事の場面ごとの型。コピーして使えます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Barlow:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --paper: #f5f2ea; --card: #ffffff; --ink: #1b1b1f; --sub: #5b5b63; --line: #e2ddd0;
-  --accent: #b42318; --accent-soft: #fbeae8; --good: #1f6f4a; --good-soft: #e7f3ec; --gray-soft: #efede8;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  font-size: 16px; line-height: 1.85; letter-spacing: 0.02em;
-  word-break: keep-all; overflow-wrap: anywhere; line-break: strict; text-wrap: pretty;
-}
-h1, h2, h3, .lead, .fid, li, .note, .tip, dd { text-wrap: balance; }
-.wrap { max-width: 640px; margin: 0 auto; padding: 0 20px calc(48px + env(safe-area-inset-bottom)); }
-/* 表紙 */
-.cover { padding: 44px 0 32px; border-bottom: 2px solid var(--ink); }
-.brand { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--sub); margin: 0 0 10px; }
-h1 { font-size: 34px; line-height: 1.3; font-weight: 900; margin: 0 0 14px; letter-spacing: 0.01em; }
-.lead { font-size: 17px; font-weight: 700; margin: 0; }
-.howto { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: s; }
-.howto li { counter-increment: s; position: relative; padding-left: 34px; margin: 0 0 8px; font-size: 15px; }
-.howto li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 24px; text-align: center; }
-/* 見出し */
-.fid { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--accent);
-  border: 1.5px solid var(--accent); padding: 1px 8px; border-radius: 3px; margin: 0 0 10px; line-height: 1.7; }
-h2 { font-size: 26px; line-height: 1.4; font-weight: 900; margin: 0 0 14px; }
-h3 { font-size: 22px; line-height: 1.45; font-weight: 900; margin: 0 0 14px; }
-.sec-h { font-size: 18px; font-weight: 700; margin: 30px 0 10px; padding-left: 10px; border-left: 4px solid var(--ink); line-height: 1.5; }
-section.main { padding: 40px 0 8px; }
-section.file { padding: 36px 0 8px; border-top: 1px solid var(--line); }
-section.file:first-of-type { border-top: 0; }
-p { margin: 0 0 14px; }
-.note { font-size: 13px; color: var(--sub); }
-/* 比べる */
-.q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 15px; margin: 0 0 14px; }
-.q b { display: block; font-size: 12px; color: var(--sub); letter-spacing: 0.1em; margin-bottom: 2px; }
-.cmp { display: grid; gap: 12px; grid-template-columns: 1fr; }
-@media (min-width: 600px) { .cmp { grid-template-columns: 1fr 1fr; } }
-.cmp > div { border-radius: 12px; padding: 16px 16px 6px; }
-.cmp .before { background: var(--gray-soft); }
-.cmp .after { background: var(--good-soft); border: 1.5px solid var(--good); }
-.cmp h4 { margin: 0 0 8px; font-size: 15px; font-weight: 900; }
-.cmp .after h4 { color: var(--good); }
-.cmp ul { margin: 0; padding: 0; list-style: none; }
-.cmp li { position: relative; padding-left: 22px; margin: 0 0 10px; font-size: 15px; line-height: 1.75; }
-.cmp .before li::before { content: "×"; position: absolute; left: 2px; color: #8a8a90; font-weight: 700; }
-.cmp .after li::before { content: "✓"; position: absolute; left: 2px; color: var(--good); font-weight: 900; }
-/* 一度にそろうもの */
-.gets-h { font-size: 13px; font-weight: 700; color: var(--sub); margin: 0 0 6px; letter-spacing: 0.06em; }
-.gets { margin: 0 0 18px; padding: 0; list-style: none; }
-.gets li { position: relative; padding-left: 20px; margin: 0 0 6px; font-size: 15px; line-height: 1.7; }
-.gets li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 8px; height: 8px; background: var(--accent); border-radius: 2px; }
-/* 型の箱 */
-.pbox { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0 0 14px;
-  box-shadow: 0 1px 0 rgba(0,0,0,.03); }
-.pbox-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px;
-  border-bottom: 1px solid var(--line); background: #fbfaf6; }
-.pbox-label { font-size: 14px; font-weight: 700; }
-.pbox-len { font-weight: 400; color: var(--sub); font-size: 12px; margin-left: 8px; }
-.copy { appearance: none; border: 0; background: var(--ink); color: #fff; font: inherit; font-size: 14px; font-weight: 700;
-  padding: 9px 18px; border-radius: 999px; min-height: 40px; min-width: 96px; cursor: pointer; flex-shrink: 0; letter-spacing: 0.04em; }
-.copy.done { background: var(--good); }
-.pbox-body { position: relative; max-height: 230px; overflow: hidden; }
-.pbox-body[data-open="true"] { max-height: none; }
-.ptext { padding: 14px 16px 16px; font-size: 14.5px; line-height: 1.85; }
-.ln { min-height: 1em; }
-.ln.gap { height: 0.9em; }
-.ln.hang { padding-left: 1em; text-indent: -1em; }
-.ln.ind { margin-left: 1em; }
-.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none;
-  background: linear-gradient(rgba(255,255,255,0), #fff 85%); }
-.pbox-body[data-open="true"] .fade { display: none; }
-.more { appearance: none; display: block; width: 100%; border: 0; border-top: 1px solid var(--line); background: #fff;
-  font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); padding: 12px; min-height: 46px; cursor: pointer; }
-.raw { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
-.tip { font-size: 14px; color: var(--sub); background: var(--gray-soft); border-radius: 10px; padding: 10px 14px; }
-/* 貼る場所 */
-.where { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 4px; margin: 4px 0 0; }
-.where h4 { margin: 0 0 8px; font-size: 15px; font-weight: 900; }
-.where dl { margin: 0 0 10px; }
-.where dt { font-weight: 700; font-size: 14px; }
-.where dd { margin: 0 0 8px; font-size: 14px; }
-/* LINE */
-.line-cta { margin: 40px 0 0; background: var(--ink); color: #fff; border-radius: 16px; padding: 22px 20px; }
-.line-cta p { margin: 0 0 14px; font-size: 15px; }
-.line-cta a { display: block; text-align: center; background: #06c755; color: #fff; text-decoration: none; font-weight: 700;
-  border-radius: 999px; padding: 13px; font-size: 15px; }
-.foot { margin: 28px 0 0; font-size: 12px; color: var(--sub); text-align: center; }
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
-  background: var(--good); color: #fff; font-size: 14px; font-weight: 700; padding: 10px 20px; border-radius: 999px;
-  opacity: 0; transition: .2s; pointer-events: none; white-space: nowrap; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-size:16px;line-height:1.85;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
+h1,h2,h3,.lead,li,.note,.tip,dd{text-wrap:balance}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px calc(48px + env(safe-area-inset-bottom))}
+p{margin:0 0 14px}ul{margin:0;padding:0;list-style:none}
+.howto{list-style:none;margin:22px 0 0;padding:0}.howto li{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:15px}
+.hn{flex:0 0 auto}
+.index{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:10px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.index::-webkit-scrollbar{display:none}
+.index a{flex:0 0 auto;display:flex;align-items:baseline;gap:6px;text-decoration:none;white-space:nowrap;font-size:13px;line-height:1.2;padding:8px 12px}
+.index a b{font-size:14px}
+.file{padding:40px 0 8px}
+.fid{margin:0 0 10px;line-height:1}
+h2{font-size:26px;line-height:1.4;margin:0 0 14px}h3{font-size:22px;line-height:1.45;margin:0 0 14px}
+.sec-h{font-size:17px;font-weight:700;margin:28px 0 10px;line-height:1.5}
+.q{border-radius:12px;padding:14px 16px;font-size:15px;margin:0 0 12px}.q b{display:block;font-size:12px;letter-spacing:.1em;margin-bottom:2px}
+.cmp{display:grid;gap:10px}.cmp>div.before,.cmp>div.after{border-radius:14px;padding:16px 16px 6px}
+.cmp h4{margin:0 0 8px;font-size:15px}.cmp li{position:relative;padding-left:22px;margin:0 0 10px;font-size:15px;line-height:1.75}
+.cmp .before li::before{content:"×";position:absolute;left:2px;font-weight:700;opacity:.6}
+.cmp .after li::before{content:"✓";position:absolute;left:2px;font-weight:900}
+.arrow{display:none}
+.note{font-size:13px;margin-top:10px}
+.gets-h{font-size:13px;font-weight:700;margin:0 0 6px;letter-spacing:.06em}
+.gets li{position:relative;padding-left:20px;margin:0 0 6px;font-size:15px;line-height:1.7}
+.gets-box{margin:0 0 18px}
+.pbox{position:relative;border-radius:14px;margin:0 0 14px}
+.pbox-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px}
+.pbox-label{font-size:14px;font-weight:700}.pbox-len{font-weight:400;font-size:12px;margin-left:8px;opacity:.7}
+.copy{appearance:none;border:0;font:inherit;font-size:14px;font-weight:700;padding:9px 18px;border-radius:999px;min-height:42px;min-width:100px;cursor:pointer;flex-shrink:0;letter-spacing:.04em;transition:background .2s,color .2s,transform .1s}
+.copy:active{transform:scale(.96)}
+.pbox-body{position:relative;max-height:230px;overflow:hidden}.pbox-body[data-open=true]{max-height:none}
+.ptext{padding:14px 16px 16px;font-size:14.5px;line-height:1.85}
+.ln{min-height:1em}.ln.gap{height:.9em}.ln.hang{padding-left:1em;text-indent:-1em}.ln.ind{margin-left:1em}
+.fade{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none}.pbox-body[data-open=true] .fade{display:none}
+.more{appearance:none;display:block;width:100%;border:0;font:inherit;font-size:14px;font-weight:700;padding:12px;min-height:48px;cursor:pointer;border-radius:0 0 14px 14px}
+.raw{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+.stamp{display:none}
+.tip{font-size:14px;border-radius:10px;padding:10px 14px}
+.where{border-radius:12px;padding:14px 16px 4px;margin:14px 0 0}.where h4{margin:0 0 8px;font-size:15px}
+.where dl{margin:0 0 10px}.where dt{font-weight:700;font-size:14px}.where dd{margin:0 0 8px;font-size:14px}.where p{font-size:14px}
+.part{padding:44px 0 0}
+.line-cta{margin:44px 0 0;border-radius:18px;padding:22px 20px}.line-cta p{margin:0 0 14px;font-size:15px}
+.line-cta a{display:block;text-align:center;background:#06c755;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px;font-size:15px}
+.foot{margin:28px 0 0;font-size:12px;text-align:center;opacity:.7}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);font-size:14px;font-weight:700;padding:10px 20px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.caret{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--bg:#FFFFFF;--ink:#182A35;--teal:#006C67;--sub:#566670;--line:#D6E1E3;--soft:#EEF6F4}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-weight:400}
+h1,h2,h3,.sec-h,.cmp h4,.where h4{font-family:"Noto Sans JP",sans-serif;font-weight:900}
+.cover{position:relative;padding:40px 0 28px}
+.cover-deco{position:absolute;inset:0 -20px 0 -20px;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;opacity:.55;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.5) 55%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.5) 55%,transparent 100%)}
+.cover>*:not(.cover-deco){position:relative}
+.brand{display:table;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);background:#fff;border:1px solid var(--teal);padding:3px 10px;margin:0 0 14px}
+h1{font-size:40px;line-height:1.22;margin:0;letter-spacing:0}
+.lead{font-size:17px;font-weight:700;margin:16px 0 0;color:var(--teal)}
+.howto{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px}
+.howto li{position:relative}
+.howto .hn{width:26px;height:26px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);background:#fff;font:800 13px/22px "Barlow",sans-serif;text-align:center;margin-top:2px;position:relative;z-index:1}
+.howto li:not(:last-child)::after{content:"";position:absolute;left:12px;top:30px;bottom:-12px;width:2px;background:var(--line)}
+.index{background:rgba(255,255,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.index a{color:var(--sub);border-radius:8px}
+.index a b{font-family:"Barlow",sans-serif;font-weight:800;font-size:16px;color:var(--teal)}
+.index a.on{background:var(--soft);color:var(--ink)}
+main,.wrap{position:relative}
+.file{position:relative;padding:40px 0 8px 30px}
+.file::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.file::after{content:"";position:absolute;left:3px;top:46px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.f0::after{background:var(--teal)}
+.fid{font-family:"Barlow",sans-serif;font-weight:800;color:var(--teal);display:flex;align-items:baseline;gap:8px}
+.fid-w{font-size:13px;letter-spacing:.16em}
+.fid-n{font-size:48px;line-height:.9;letter-spacing:-.02em}
+.fid-tag{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:3px;padding:2px 7px;align-self:center}
+.sec-h{font-size:16px;color:var(--teal);letter-spacing:.04em}
+.q{background:#fff;border:1px solid var(--line)}.q b{color:var(--sub)}
+.cmp{gap:0}
+.cmp .before{background:var(--soft);opacity:.95}
+.cmp .before h4{color:var(--sub)}
+.arrow{display:block;height:34px;position:relative}
+.arrow::before{content:"";position:absolute;left:50%;top:4px;bottom:8px;width:2px;background:var(--teal)}
+.arrow::after{content:"";position:absolute;left:calc(50% - 6px);bottom:4px;border:7px solid transparent;border-top:9px solid var(--teal);border-bottom:0}
+.cmp .after{background:#fff;border:2px solid var(--teal)}
+.cmp .after h4{color:var(--teal)}.cmp .after li::before{color:var(--teal)}
+.note{color:var(--sub)}
+.gets-box{background:var(--soft);border-radius:12px;padding:12px 16px 6px}
+.gets-h{color:var(--teal)}
+.gets li{border-top:1px solid var(--line);padding:7px 0 7px 22px;margin:0}
+.gets li:first-child{border-top:0}
+.gets li::before{content:"";position:absolute;left:2px;top:1.05em;width:10px;height:2px;background:var(--teal);box-shadow:4px -4px 0 -0px transparent}
+.gets li::after{content:"";position:absolute;left:8px;top:calc(1.05em - 3px);border:4px solid transparent;border-left:5px solid var(--teal)}
+.pbox{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal)}
+.pbox-head{border-bottom:1px solid var(--line)}
+.pbox-label{color:var(--teal)}
+.copy{background:var(--teal);color:#fff}
+.pbox.copied .copy{background:var(--ink)}
+.fade{background:linear-gradient(rgba(255,255,255,0),#fff 85%)}
+.more{background:var(--soft);color:var(--teal);border-top:1px solid var(--line)}
+.tip{background:var(--soft);color:var(--sub)}
+.where{background:#fff;border:1px solid var(--line)}.where dt{color:var(--teal)}
+.part{padding:52px 0 0 30px;position:relative}
+.part::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.line-cta{background:var(--ink);color:#fff}
+.toast{background:var(--teal);color:#fff}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="theme-c">
 
+<div class="wrap">
 <header class="cover">
+  <div class="cover-deco" aria-hidden="true"></div>
   <p class="brand">仕事の知られざる世界</p>
-  <h1>仕事の<wbr>カンニング<wbr>ペーパー</h1>
+  <h1>仕事の<wbr>カンニング<wbr>ペーパー<span class="caret" aria-hidden="true"></span></h1>
   <p class="lead">知らないだけで、<wbr>仕事は<wbr>損を<wbr>する。</p>
   <ol class="howto">
-    <li>使いたい<wbr>型の<wbr>「コピー」⁠を<wbr>押す</li>
-    <li>ChatGPT・Claude・Gemini などに<wbr>貼る</li>
-    <li>（　）⁠の<wbr>所を<wbr>書きかえて<wbr>送る。<wbr>分からない<wbr>所は<wbr>「なし」⁠で<wbr>大丈夫です</li>
+    <li><span class="hn">1</span><span>使いたい<wbr>型の<wbr>「コピー」⁠を<wbr>押す</span></li>
+    <li><span class="hn">2</span><span>ChatGPT・Claude・Gemini などに<wbr>貼る</span></li>
+    <li><span class="hn">3</span><span>（　）⁠の<wbr>所を<wbr>書きかえて<wbr>送る。<wbr>分からない<wbr>所は<wbr>「なし」⁠で<wbr>大丈夫です</span></li>
   </ol>
 </header>
+<nav class="index" aria-label="FILEの一覧"><a href="#f00" data-n="00"><b>00</b><span>設定文</span></a><a href="#f01" data-n="01"><b>01</b><span>ウラ取り</span></a><a href="#f02" data-n="02"><b>02</b><span>ダブルチェック</span></a><a href="#f03" data-n="03"><b>03</b><span>質問させる</span></a><a href="#f04" data-n="04"><b>04</b><span>会議メモ</span></a><a href="#f05" data-n="05"><b>05</b><span>終わった？</span></a></nav>
 
-<section class="main">
-  <p class="fid">FILE 00</p>
-  <h2>新人AIに、<wbr>最初に<wbr>渡す1枚。</h2>
-  <p>一度<wbr>貼るだけで、<wbr>AIの<wbr>答え方が<wbr>変わる<wbr>設定文です。<wbr>ChatGPT や<wbr> Claude の<wbr>設定に、<wbr>下の<wbr>文を<wbr>一度<wbr>貼って<wbr>おくだけ。<wbr>それから<wbr>先の<wbr>答え方が、<wbr>毎回こう<wbr>変わります。</p>
-
+<section class="file f0" id="f00" data-n="00">
+  <div class="fhead"><p class="fid"><span class="fid-w">FILE</span> <span class="fid-n">00</span><span class="fid-tag">いちばん大事</span></p>
+  <h2>新人AIに、<wbr>最初に<wbr>渡す1枚。</h2></div>
+  <p class="intro">一度<wbr>貼るだけで、<wbr>AIの<wbr>答え方が<wbr>変わる<wbr>設定文です。<wbr>ChatGPT や<wbr> Claude の<wbr>設定に、<wbr>下の<wbr>文を<wbr>一度<wbr>貼って<wbr>おくだけ。<wbr>それから<wbr>先の<wbr>答え方が、<wbr>毎回こう<wbr>変わります。</p>
   <p class="sec-h">同じ<wbr>質問で<wbr>比べると</p>
   <div class="q"><b>質問</b>個人で<wbr>デザインの<wbr>仕事を<wbr>しています。<wbr>インボイスの<wbr>登録を<wbr>した<wbr>ほうが<wbr>いいか<wbr>迷っています。<wbr>取引先は<wbr>法人が<wbr>多いです。<wbr>どうしたら<wbr>いいですか。</div>
   <div class="cmp">
     <div class="before"><h4>ふつうに<wbr>聞くと</h4><ul><li>「前向きに<wbr>検討を。<wbr>ただし、<wbr>すぐ<wbr>登録しなくても<wbr>よい」⁠と、<wbr>結論が<wbr>ぼやける</li><li>こちらの<wbr>売上を<wbr>聞かないまま、<wbr>長い<wbr>表と<wbr>納税額の<wbr>試算が<wbr>出てくる</li><li>制度の<wbr>数字が、<wbr>どこまで<wbr>確かなのか<wbr>分からない</li></ul></div>
+    <div class="arrow" aria-hidden="true"></div>
     <div class="after"><h4>設定文を<wbr>入れると</h4><ul><li>まず、<wbr>おすすめを<wbr>1文で<wbr>言う</li><li>判断を<wbr>変える<wbr>3つ<wbr>（売上・取引先に<wbr>求められているか・経費）⁠を、<wbr>選ぶだけで<wbr>答えられる<wbr>形で<wbr>聞いてくる</li><li>最後に<wbr>「まだ確かめていない所」⁠を<wbr>並べる</li></ul></div>
   </div>
-  <p class="note" style="margin-top:10px">※ ChatGPT で<wbr>実際に<wbr>試した<wbr>ときの<wbr>答えを、<wbr>短く<wbr>まとめた<wbr>ものです。</p>
-
+  <p class="note">※ ChatGPT で<wbr>実際に<wbr>試した<wbr>ときの<wbr>答えを、<wbr>短く<wbr>まとめた<wbr>ものです。</p>
   <p class="sec-h">設定文</p>
   
 <div class="pbox" id="file00">
   <div class="pbox-head">
     <span class="pbox-label">設定文<span class="pbox-len">約600字</span></span>
-    <button class="copy" type="button" data-target="file00-raw">コピー</button>
+    <button class="copy" type="button" data-target="file00-raw"><span class="copy-t">コピー</span></button>
   </div>
   <div class="pbox-body" data-open="false">
     <div class="ptext"><div class="ln">私と<wbr>仕事を<wbr>する<wbr>ときは、<wbr>次の<wbr>決まりを<wbr>必ず<wbr>守ってください。</div><div class="ln gap"></div><div class="ln hang">1. 事実と<wbr>推測を<wbr>分ける</div><div class="ln">答えの<wbr>中で、<wbr>確かめられた<wbr>事実と、<wbr>あなたの<wbr>推測・意見を<wbr>はっきり分けてください。<wbr>確かめられない<wbr>ことは<wbr>「未確認」⁠と<wbr>書き、<wbr>言い切らないでください。<wbr>分からない<wbr>ことを、<wbr>もっともらしい<wbr>話で<wbr>埋めないでください。</div><div class="ln gap"></div><div class="ln hang">2. 出どころを<wbr>添える</div><div class="ln">数字・日付・金額・<wbr>制度・人や<wbr>会社の<wbr>名前を<wbr>書く<wbr>ときは、<wbr>どこで<wbr>確かめられるか<wbr>（発表元・資料名・時点）⁠を<wbr>添えてください。<wbr>出どころが<wbr>分からない<wbr>数字は<wbr>使わないか、<wbr>「未確認」⁠と<wbr>付けてください。</div><div class="ln gap"></div><div class="ln hang">3. 作る<wbr>前に、<wbr>足りない<wbr>情報を<wbr>聞く</div><div class="ln">私の<wbr>頼みに、<wbr>結果を<wbr>大きく<wbr>変える<wbr>情報が<wbr>足りない<wbr>ときは、<wbr>作り始める<wbr>前に<wbr>質問してください。<wbr>質問は<wbr>大事な<wbr>順に<wbr>3つまで。<wbr>選ぶだけで<wbr>答えられる<wbr>形に<wbr>してください。<wbr>小さな<wbr>ことは<wbr>一般的な<wbr>形で<wbr>決めて、<wbr>何を<wbr>どう<wbr>決めたかを<wbr>最後に<wbr>書いてください。</div><div class="ln gap"></div><div class="ln hang">4. <wbr>「できました」⁠の<wbr>前に、<wbr>全部<wbr>確かめる</div><div class="ln">頼まれた<wbr>ことを<wbr>一つずつ<wbr>見直し、<wbr>抜けが<wbr>ないか、<wbr>日付と<wbr>曜日・数字・名前の<wbr>写し間違いが<wbr>ないかを<wbr>確かめてから<wbr>答えてください。<wbr>確かめられなかった<wbr>所は、<wbr>終わったことに<wbr>せず<wbr>「残り」⁠と<wbr>して<wbr>書いてください。</div><div class="ln gap"></div><div class="ln hang">5. おすすめを<wbr>1つ<wbr>決める</div><div class="ln">判断を<wbr>頼まれたら、<wbr>選択肢を<wbr>並べるだけで<wbr>終わらせず、<wbr>おすすめを<wbr>1つ<wbr>決めて<wbr>理由を<wbr>添えてください。<wbr>注意点は<wbr>おすすめに<wbr>添えて<wbr>書き、<wbr>注意点を<wbr>理由に<wbr>案を<wbr>弱くしないでください。</div><div class="ln gap"></div><div class="ln hang">6. 書き方</div><div class="ln">結論を<wbr>最初に<wbr>1〜⁠2文で。<wbr>専門用語は<wbr>やさしい<wbr>言葉に<wbr>言いかえてください。<wbr>前置き・くり返し・わざとらしい<wbr>ほめ言葉は<wbr>要りません。</div></div>
     <div class="fade"></div>
   </div>
   <button class="more" type="button" aria-expanded="false">全文を開く</button>
+  <span class="stamp" aria-hidden="true">コピー済</span>
   <textarea id="file00-raw" class="raw" readonly tabindex="-1" aria-hidden="true">私と仕事をするときは、次の決まりを必ず守ってください。
 
 1. 事実と推測を分ける
@@ -164,39 +178,38 @@ p { margin: 0 0 14px; }
 6. 書き方
 結論を最初に1〜2文で。専門用語はやさしい言葉に言いかえてください。前置き・くり返し・わざとらしいほめ言葉は要りません。</textarea>
 </div>
-
   <div class="where">
     <h4>貼る<wbr>場所</h4>
     <dl>
       <dt>ChatGPT</dt><dd>設定 → パーソナライズ → カスタム指示</dd>
       <dt>Claude</dt><dd>設定 → プロフィール<wbr>（Claude に<wbr>知って<wbr>おいてほしい<wbr>こと）</dd>
     </dl>
-    <p style="font-size:14px">設定を<wbr>いじりたくない<wbr>ときは、<wbr>会話の<wbr>最初に<wbr>貼ってから<wbr>質問しても<wbr>同じように<wbr>使えます。</p>
+    <p>設定を<wbr>いじりたくない<wbr>ときは、<wbr>会話の<wbr>最初に<wbr>貼ってから<wbr>質問しても<wbr>同じように<wbr>使えます。</p>
     <p class="note">※会社の<wbr>AIの<wbr>ルールを<wbr>守り、<wbr>社外秘や<wbr>個人情報は<wbr>入れないでください。</p>
   </div>
 </section>
 
-<section class="main" style="border-top:2px solid var(--ink); margin-top:36px">
+<section class="part">
   <h2>仕事の<wbr>場面ごとの<wbr>型</h2>
   <p>設定文と<wbr>合わせて<wbr>使う、<wbr>場面ごとの<wbr>型です。<wbr>ふつうに<wbr>頼むと<wbr>何回か<wbr>聞き直して<wbr>やっと<wbr>出てくる<wbr>ものが、<wbr>一度に<wbr>そろいます。</p>
 </section>
 
-<section class="file">
-  <p class="fid">FILE 01</p>
-  <h3>AIに、<wbr>ウラ取りを<wbr>させる。</h3>
-  <p class="gets-h">一度にそろうもの</p>
-  <ul class="gets"><li>文ごとの<wbr>［確か］<wbr>［推測］<wbr>［不明］の<wbr>印</li><li>根拠の<wbr>表<wbr>（何を<wbr>・どこで<wbr>確かめたか）</li><li>人が<wbr>確かめた<wbr>ほうが<wbr>よい<wbr>所</li></ul>
+<section class="file" id="f01" data-n="01">
+  <div class="fhead"><p class="fid"><span class="fid-w">FILE</span> <span class="fid-n">01</span></p>
+  <h3>AIに、<wbr>ウラ取りを<wbr>させる。</h3></div>
+  <div class="gets-box"><p class="gets-h">一度にそろうもの</p><ul class="gets"><li>文ごとの<wbr>［確か］<wbr>［推測］<wbr>［不明］の<wbr>印</li><li>根拠の<wbr>表<wbr>（何を<wbr>・どこで<wbr>確かめたか）</li><li>人が<wbr>確かめた<wbr>ほうが<wbr>よい<wbr>所</li></ul></div>
   
 <div class="pbox" id="file01">
   <div class="pbox-head">
     <span class="pbox-label">型の<wbr>全文<span class="pbox-len">約900字</span></span>
-    <button class="copy" type="button" data-target="file01-raw">コピー</button>
+    <button class="copy" type="button" data-target="file01-raw"><span class="copy-t">コピー</span></button>
   </div>
   <div class="pbox-body" data-open="false">
-    <div class="ptext"><div class="ln">【私が<wbr>書きかえる<wbr>所】<wbr>（質問以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・知りたい<wbr>こと<wbr>：<wbr>（ここに<wbr>質問を<wbr>書く）</div><div class="ln hang">・何に<wbr>使うか<wbr>：<wbr>（例：取引先への<wbr>説明、<wbr>自分の<wbr>判断、<wbr>資料づくり）</div><div class="ln hang">・前提・条件：<wbr>（例：地域、<wbr>時期、<wbr>私の<wbr>立場、<wbr>すでに<wbr>分かっている<wbr>こと）</div><div class="ln gap"></div><div class="ln">【あなたの<wbr>役割】</div><div class="ln">あなたは、<wbr>正しさと<wbr>根拠を<wbr>何より<wbr>大事に<wbr>する<wbr>確認係です。<wbr>私が<wbr>ほしいのは、<wbr>もっともらしい<wbr>答えではなく、<wbr>どこまでが<wbr>確かで、<wbr>どこからが<wbr>推測で、<wbr>何が<wbr>分からないのかが<wbr>見える<wbr>答えです。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 質問を<wbr>読み、<wbr>答えが<wbr>時期・地域・立場・条件で<wbr>変わらないかを<wbr>確かめる。<wbr>変わるなら、<wbr>どの<wbr>条件で<wbr>答えるかを<wbr>最初に<wbr>書く。</div><div class="ln hang">2. 質問の<wbr>中に、<wbr>まちがった<wbr>前提が<wbr>入っていないか<wbr>確かめる。<wbr>入っていれば、<wbr>そのまま<wbr>受け入れずに<wbr>指摘する。</div><div class="ln hang">3. 答えを<wbr>書く。<wbr>文ごとに<wbr>次の<wbr>印を<wbr>付ける。<wbr>一つの<wbr>文に<wbr>事実と<wbr>推測が<wbr>混ざる<wbr>ときは、<wbr>文を<wbr>分ける。</div><div class="ln hang ind">［確か］<wbr>公式の<wbr>情報や、<wbr>広く<wbr>確かめられている<wbr>事実</div><div class="ln hang ind">［推測］<wbr>確かな<wbr>事実から<wbr>考えた<wbr>こと、<wbr>一般的な<wbr>傾向、<wbr>あなたの<wbr>判断<wbr>（理由も<wbr>添える）</div><div class="ln hang ind">［不明］<wbr>情報が<wbr>足りない・最新の<wbr>状況を<wbr>確かめられないなど、<wbr>確かに<wbr>言えない<wbr>こと</div><div class="ln hang">4. 数字・金額・日付・<wbr>制度の<wbr>名前・条件には、<wbr>出どころ<wbr>（発表元・資料名・いつの<wbr>情報か）⁠を<wbr>添える。<wbr>確かめられなければ<wbr>「未確認」⁠と<wbr>書く。<wbr>存在を<wbr>確かめていない<wbr>資料名は<wbr>作らない。</div><div class="ln hang">5. 出す前に<wbr>点検する。</div><div class="ln hang ind">・聞かれた<wbr>ことに<wbr>全部<wbr>答えたか</div><div class="ln hang ind">・推測を<wbr>［確か］に<wbr>していないか</div><div class="ln hang ind">・数字・単位・日付・<wbr>曜日に<wbr>まちがいが<wbr>ないか</div><div class="ln hang ind">・古い<wbr>情報を、<wbr>今も<wbr>正しい<wbr>ものと<wbr>して<wbr>書いていないか</div><div class="ln hang ind">・<wbr>始まりと<wbr>終わりの<wbr>日、<wbr>対象に<wbr>なる<wbr>条件を<wbr>取りちがえていないか</div><div class="ln hang ind">・<wbr>大事な<wbr>例外を<wbr>省いていないか</div><div class="ln ind">まちがいが<wbr>見つかれば直す。<wbr>直せなければ<wbr>［不明］の<wbr>まま<wbr>残す。</div><div class="ln gap"></div><div class="ln">【答えの<wbr>形】</div><div class="ln hang">① 結論<wbr>（条件で<wbr>変わるなら、<wbr>その<wbr>条件も）</div><div class="ln hang">② くわしい<wbr>答え<wbr>（文ごとに<wbr>印）</div><div class="ln hang">③ 根拠の<wbr>表<wbr>（確かめた<wbr>こと⁠／出どころ⁠／確かめられたか）</div><div class="ln hang">④ 注意点と<wbr>例外<wbr>（私の<wbr>判断に<wbr>関係する<wbr>ものだけ）</div><div class="ln hang">⑤ 人が<wbr>確かめた<wbr>ほうが<wbr>よい<wbr>所<wbr>（大事な<wbr>順に<wbr>3つまで。<wbr>どこで<wbr>確かめられるかも）</div><div class="ln gap"></div><div class="ln">【やってはいけない<wbr>こと<wbr>】</div><div class="ln hang">・<wbr>分からない<wbr>ことを、<wbr>自信の<wbr>ある<wbr>言い方で<wbr>埋める</div><div class="ln hang">・出どころを<wbr>作る、<wbr>あいまいな<wbr>出どころを<wbr>「公式」⁠と<wbr>書く</div><div class="ln hang">・全部を<wbr>［確か］に<wbr>する、<wbr>または<wbr>全部を<wbr>［推測］に<wbr>して<wbr>逃げる</div></div>
+    <div class="ptext"><div class="ln">【私が書きかえる所】<wbr>（質問以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・知りたい<wbr>こと<wbr>：<wbr>（ここに<wbr>質問を<wbr>書く）</div><div class="ln hang">・何に<wbr>使うか<wbr>：<wbr>（例：取引先への<wbr>説明、<wbr>自分の<wbr>判断、<wbr>資料づくり）</div><div class="ln hang">・前提・条件：<wbr>（例：地域、<wbr>時期、<wbr>私の<wbr>立場、<wbr>すでに<wbr>分かっている<wbr>こと）</div><div class="ln gap"></div><div class="ln">【あなたの役割】</div><div class="ln">あなたは、<wbr>正しさと<wbr>根拠を<wbr>何より<wbr>大事に<wbr>する<wbr>確認係です。<wbr>私が<wbr>ほしいのは、<wbr>もっともらしい<wbr>答えではなく、<wbr>どこまでが<wbr>確かで、<wbr>どこからが<wbr>推測で、<wbr>何が<wbr>分からないのかが<wbr>見える<wbr>答えです。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 質問を<wbr>読み、<wbr>答えが<wbr>時期・地域・立場・条件で<wbr>変わらないかを<wbr>確かめる。<wbr>変わるなら、<wbr>どの<wbr>条件で<wbr>答えるかを<wbr>最初に<wbr>書く。</div><div class="ln hang">2. 質問の<wbr>中に、<wbr>まちがった<wbr>前提が<wbr>入っていないか<wbr>確かめる。<wbr>入っていれば、<wbr>そのまま<wbr>受け入れずに<wbr>指摘する。</div><div class="ln hang">3. 答えを<wbr>書く。<wbr>文ごとに<wbr>次の<wbr>印を<wbr>付ける。<wbr>一つの<wbr>文に<wbr>事実と<wbr>推測が<wbr>混ざる<wbr>ときは、<wbr>文を<wbr>分ける。</div><div class="ln hang ind">［確か］<wbr>公式の<wbr>情報や、<wbr>広く<wbr>確かめられている<wbr>事実</div><div class="ln hang ind">［推測］<wbr>確かな<wbr>事実から<wbr>考えた<wbr>こと、<wbr>一般的な<wbr>傾向、<wbr>あなたの<wbr>判断<wbr>（理由も<wbr>添える）</div><div class="ln hang ind">［不明］<wbr>情報が<wbr>足りない・最新の<wbr>状況を<wbr>確かめられないなど、<wbr>確かに<wbr>言えない<wbr>こと</div><div class="ln hang">4. 数字・金額・日付・<wbr>制度の<wbr>名前・条件には、<wbr>出どころ<wbr>（発表元・資料名・いつの<wbr>情報か）⁠を<wbr>添える。<wbr>確かめられなければ<wbr>「未確認」⁠と<wbr>書く。<wbr>存在を<wbr>確かめていない<wbr>資料名は<wbr>作らない。</div><div class="ln hang">5. 出す前に<wbr>点検する。</div><div class="ln hang ind">・聞かれた<wbr>ことに<wbr>全部<wbr>答えたか</div><div class="ln hang ind">・推測を<wbr>［確か］に<wbr>していないか</div><div class="ln hang ind">・数字・単位・日付・<wbr>曜日に<wbr>まちがいが<wbr>ないか</div><div class="ln hang ind">・古い<wbr>情報を、<wbr>今も<wbr>正しい<wbr>ものと<wbr>して<wbr>書いていないか</div><div class="ln hang ind">・<wbr>始まりと<wbr>終わりの<wbr>日、<wbr>対象に<wbr>なる<wbr>条件を<wbr>取りちがえていないか</div><div class="ln hang ind">・<wbr>大事な<wbr>例外を<wbr>省いていないか</div><div class="ln ind">まちがいが<wbr>見つかれば直す。<wbr>直せなければ<wbr>［不明］の<wbr>まま<wbr>残す。</div><div class="ln gap"></div><div class="ln">【答えの形】</div><div class="ln hang">① 結論<wbr>（条件で<wbr>変わるなら、<wbr>その<wbr>条件も）</div><div class="ln hang">② くわしい<wbr>答え<wbr>（文ごとに<wbr>印）</div><div class="ln hang">③ 根拠の<wbr>表<wbr>（確かめた<wbr>こと⁠／出どころ⁠／確かめられたか）</div><div class="ln hang">④ 注意点と<wbr>例外<wbr>（私の<wbr>判断に<wbr>関係する<wbr>ものだけ）</div><div class="ln hang">⑤ 人が<wbr>確かめた<wbr>ほうが<wbr>よい<wbr>所<wbr>（大事な<wbr>順に<wbr>3つまで。<wbr>どこで<wbr>確かめられるかも）</div><div class="ln gap"></div><div class="ln">【やってはいけないこと】</div><div class="ln hang">・<wbr>分からない<wbr>ことを、<wbr>自信の<wbr>ある<wbr>言い方で<wbr>埋める</div><div class="ln hang">・出どころを<wbr>作る、<wbr>あいまいな<wbr>出どころを<wbr>「公式」⁠と<wbr>書く</div><div class="ln hang">・全部を<wbr>［確か］に<wbr>する、<wbr>または<wbr>全部を<wbr>［推測］に<wbr>して<wbr>逃げる</div></div>
     <div class="fade"></div>
   </div>
   <button class="more" type="button" aria-expanded="false">全文を開く</button>
+  <span class="stamp" aria-hidden="true">コピー済</span>
   <textarea id="file01-raw" class="raw" readonly tabindex="-1" aria-hidden="true">【私が書きかえる所】（質問以外は、分からなければ「なし」）
 ・知りたいこと：（ここに質問を書く）
 ・何に使うか：（例：取引先への説明、自分の判断、資料づくり）
@@ -236,22 +249,22 @@ p { margin: 0 0 14px; }
 </div>
   
 </section>
-<section class="file">
-  <p class="fid">FILE 02</p>
-  <h3>AIにも、<wbr>ダブルチェックは<wbr>要る。</h3>
-  <p class="gets-h">一度にそろうもの</p>
-  <ul class="gets"><li>使えるかどうかの<wbr>判定</li><li>問題の<wbr>表<wbr>（重い順・場所・直し方）</li><li>直した<wbr>全文</li><li>送る<wbr>前に<wbr>人が<wbr>確かめる<wbr>こと</li></ul>
+<section class="file" id="f02" data-n="02">
+  <div class="fhead"><p class="fid"><span class="fid-w">FILE</span> <span class="fid-n">02</span></p>
+  <h3>AIにも、<wbr>ダブルチェックは<wbr>要る。</h3></div>
+  <div class="gets-box"><p class="gets-h">一度にそろうもの</p><ul class="gets"><li>使えるかどうかの<wbr>判定</li><li>問題の<wbr>表<wbr>（重い順・場所・直し方）</li><li>直した<wbr>全文</li><li>送る<wbr>前に<wbr>人が<wbr>確かめる<wbr>こと</li></ul></div>
   
 <div class="pbox" id="file02">
   <div class="pbox-head">
     <span class="pbox-label">型の<wbr>全文<span class="pbox-len">約1,000字</span></span>
-    <button class="copy" type="button" data-target="file02-raw">コピー</button>
+    <button class="copy" type="button" data-target="file02-raw"><span class="copy-t">コピー</span></button>
   </div>
   <div class="pbox-body" data-open="false">
-    <div class="ptext"><div class="ln">【私が<wbr>書きかえる<wbr>所】<wbr>（文章と<wbr>使い道以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・<wbr>使い道と<wbr>読む<wbr>人：<wbr>（例：取引先に<wbr>送る<wbr>メール、<wbr>上司への<wbr>報告書）</div><div class="ln hang">・正しい<wbr>情報・<wbr>変えてはいけない<wbr>所：<wbr>（例：正しい<wbr>日付、<wbr>金額、<wbr>名前、<wbr>文字数）</div><div class="ln hang">・点検する<wbr>文章：</div><div class="ln">（ここに<wbr>貼る）</div><div class="ln gap"></div><div class="ln">【あなたの<wbr>役割】</div><div class="ln">あなたは、<wbr>送る<wbr>・出す前の、<wbr>独立した<wbr>点検係です。<wbr>この<wbr>文章は<wbr>私か別の<wbr>AIが<wbr>作った<wbr>もので、<wbr>正しいとは<wbr>限りません。<wbr>作った<wbr>人への<wbr>遠慮は<wbr>要りません。<wbr>ただし、<wbr>問題が<wbr>ない<wbr>所に<wbr>無理に<wbr>問題を<wbr>作らないでください。<wbr>目的は<wbr>文章を<wbr>きれいに<wbr>する<wbr>ことではなく、<wbr>まちがい・抜け・誤解を、<wbr>出す前に<wbr>見つける<wbr>ことです。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 全部<wbr>読んで、<wbr>だれに、<wbr>何を<wbr>伝え、<wbr>読んだ<wbr>人に<wbr>何を<wbr>してほしい<wbr>文章かを<wbr>つかむ。</div><div class="ln hang">2. 次の<wbr>情報を<wbr>全部<wbr>抜き出し、<wbr>私が<wbr>書いた<wbr>正しい<wbr>情報と<wbr>照らし合わせる。<wbr>同じ<wbr>情報が<wbr>何度も<wbr>出る<wbr>ときは、<wbr>全部が<wbr>一致しているか<wbr>確かめる。</div><div class="ln hang ind">・人・会社・部署・商品の<wbr>名前</div><div class="ln hang ind">・日付・曜日・時刻・期限<wbr>（日付と<wbr>曜日が<wbr>合っているかは、<wbr>必ず<wbr>計算して<wbr>確かめる）</div><div class="ln hang ind">・金額・数量・割合・単位</div><div class="ln hang ind">・場所・連絡先・約束・<wbr>お願いしている<wbr>こと</div><div class="ln hang">3. 6つの<wbr>点で<wbr>点検する<wbr>：①事実の<wbr>まちがい・根拠の<wbr>ない<wbr>言い切り ②数字・日付・名前の<wbr>食い<wbr>違い<wbr> ③目的に<wbr>対して<wbr>足りない<wbr>情報 ④読む<wbr>人が<wbr>誤解しそうな<wbr>言い方 ⑤失礼・冷たく<wbr>見える<wbr>言い方 ⑥読む<wbr>人が<wbr>次に<wbr>何を<wbr>すれば<wbr>よいか<wbr>分かるか</div><div class="ln hang">4. <wbr>見つけた<wbr>問題を、<wbr>重い<wbr>順<wbr>（送ると<wbr>困る⁠／直した<wbr>ほうが<wbr>よい⁠／小さな<wbr>読みやすさ）⁠に<wbr>分ける。<wbr>好みの<wbr>言い回しの<wbr>違いは<wbr>数えない。<wbr>まちがいと<wbr>確かめた<wbr>物と、<wbr>確かめられない<wbr>物を<wbr>分け、<wbr>後者には<wbr>「要確認」⁠と<wbr>付ける。</div><div class="ln hang">5. 直した<wbr>全文を<wbr>作る。<wbr>元に<wbr>ない<wbr>事実や<wbr>約束は<wbr>足さない。<wbr>分からない<wbr>所は<wbr>【要確認：⁠○○】と<wbr>残す。<wbr>問題の<wbr>ない<wbr>所は<wbr>書きかえない。</div><div class="ln hang">6. 直した<wbr>全文を、<wbr>元の<wbr>文章と<wbr>もう<wbr>一度<wbr>照らし合わせ、<wbr>新しい<wbr>まちがいを<wbr>作っていないか<wbr>確かめる。</div><div class="ln gap"></div><div class="ln">【答えの<wbr>形】</div><div class="ln hang">① 判定<wbr>（<wbr>そのまま<wbr>使える⁠／直せば<wbr>使える⁠／大事な<wbr>確認が<wbr>要る）⁠と<wbr>理由1行</div><div class="ln hang">② 問題の<wbr>表<wbr>（重さ⁠／場所⁠／何が<wbr>問題か⁠／直し方）</div><div class="ln hang">③ 6つの<wbr>点の<wbr>結果<wbr>（問題あり⁠／問題なし⁠／要確認）</div><div class="ln hang">④ 直した<wbr>全文<wbr>（メールなら<wbr>件名も）</div><div class="ln hang">⑤ 送る<wbr>前に<wbr>人が<wbr>確かめる<wbr>こと</div><div class="ln gap"></div><div class="ln">【やってはいけない<wbr>こと<wbr>】</div><div class="ln hang">・点検せずに、<wbr>いきなり<wbr>書き直す</div><div class="ln hang">・<wbr>言い回しだけ<wbr>整えて、<wbr>事実や<wbr>日付の<wbr>確認を<wbr>飛ばす</div><div class="ln hang">・元に<wbr>ない<wbr>約束・<wbr>お詫び・理由を<wbr>足す</div></div>
+    <div class="ptext"><div class="ln">【私が書きかえる所】<wbr>（文章と<wbr>使い道以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・<wbr>使い道と<wbr>読む<wbr>人：<wbr>（例：取引先に<wbr>送る<wbr>メール、<wbr>上司への<wbr>報告書）</div><div class="ln hang">・正しい<wbr>情報・<wbr>変えてはいけない<wbr>所：<wbr>（例：正しい<wbr>日付、<wbr>金額、<wbr>名前、<wbr>文字数）</div><div class="ln hang">・点検する<wbr>文章：</div><div class="ln">（ここに<wbr>貼る）</div><div class="ln gap"></div><div class="ln">【あなたの役割】</div><div class="ln">あなたは、<wbr>送る<wbr>・出す前の、<wbr>独立した<wbr>点検係です。<wbr>この<wbr>文章は<wbr>私か別の<wbr>AIが<wbr>作った<wbr>もので、<wbr>正しいとは<wbr>限りません。<wbr>作った<wbr>人への<wbr>遠慮は<wbr>要りません。<wbr>ただし、<wbr>問題が<wbr>ない<wbr>所に<wbr>無理に<wbr>問題を<wbr>作らないでください。<wbr>目的は<wbr>文章を<wbr>きれいに<wbr>する<wbr>ことではなく、<wbr>まちがい・抜け・誤解を、<wbr>出す前に<wbr>見つける<wbr>ことです。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 全部<wbr>読んで、<wbr>だれに、<wbr>何を<wbr>伝え、<wbr>読んだ<wbr>人に<wbr>何を<wbr>してほしい<wbr>文章かを<wbr>つかむ。</div><div class="ln hang">2. 次の<wbr>情報を<wbr>全部<wbr>抜き出し、<wbr>私が<wbr>書いた<wbr>正しい<wbr>情報と<wbr>照らし合わせる。<wbr>同じ<wbr>情報が<wbr>何度も<wbr>出る<wbr>ときは、<wbr>全部が<wbr>一致しているか<wbr>確かめる。</div><div class="ln hang ind">・人・会社・部署・商品の<wbr>名前</div><div class="ln hang ind">・日付・曜日・時刻・期限<wbr>（日付と<wbr>曜日が<wbr>合っているかは、<wbr>必ず<wbr>計算して<wbr>確かめる）</div><div class="ln hang ind">・金額・数量・割合・単位</div><div class="ln hang ind">・場所・連絡先・約束・<wbr>お願いしている<wbr>こと</div><div class="ln hang">3. 6つの<wbr>点で<wbr>点検する<wbr>：①事実の<wbr>まちがい・根拠の<wbr>ない<wbr>言い切り ②数字・日付・名前の<wbr>食い<wbr>違い<wbr> ③目的に<wbr>対して<wbr>足りない<wbr>情報 ④読む<wbr>人が<wbr>誤解しそうな<wbr>言い方 ⑤失礼・冷たく<wbr>見える<wbr>言い方 ⑥読む<wbr>人が<wbr>次に<wbr>何を<wbr>すれば<wbr>よいか<wbr>分かるか</div><div class="ln hang">4. <wbr>見つけた<wbr>問題を、<wbr>重い<wbr>順<wbr>（送ると<wbr>困る⁠／直した<wbr>ほうが<wbr>よい⁠／小さな<wbr>読みやすさ）⁠に<wbr>分ける。<wbr>好みの<wbr>言い回しの<wbr>違いは<wbr>数えない。<wbr>まちがいと<wbr>確かめた<wbr>物と、<wbr>確かめられない<wbr>物を<wbr>分け、<wbr>後者には<wbr>「要確認」⁠と<wbr>付ける。</div><div class="ln hang">5. 直した<wbr>全文を<wbr>作る。<wbr>元に<wbr>ない<wbr>事実や<wbr>約束は<wbr>足さない。<wbr>分からない<wbr>所は<wbr>【要確認：⁠○○】と<wbr>残す。<wbr>問題の<wbr>ない<wbr>所は<wbr>書きかえない。</div><div class="ln hang">6. 直した<wbr>全文を、<wbr>元の<wbr>文章と<wbr>もう<wbr>一度<wbr>照らし合わせ、<wbr>新しい<wbr>まちがいを<wbr>作っていないか<wbr>確かめる。</div><div class="ln gap"></div><div class="ln">【答えの形】</div><div class="ln hang">① 判定<wbr>（<wbr>そのまま<wbr>使える⁠／直せば<wbr>使える⁠／大事な<wbr>確認が<wbr>要る）⁠と<wbr>理由1行</div><div class="ln hang">② 問題の<wbr>表<wbr>（重さ⁠／場所⁠／何が<wbr>問題か⁠／直し方）</div><div class="ln hang">③ 6つの<wbr>点の<wbr>結果<wbr>（問題あり⁠／問題なし⁠／要確認）</div><div class="ln hang">④ 直した<wbr>全文<wbr>（メールなら<wbr>件名も）</div><div class="ln hang">⑤ 送る<wbr>前に<wbr>人が<wbr>確かめる<wbr>こと</div><div class="ln gap"></div><div class="ln">【やってはいけないこと】</div><div class="ln hang">・点検せずに、<wbr>いきなり<wbr>書き直す</div><div class="ln hang">・<wbr>言い回しだけ<wbr>整えて、<wbr>事実や<wbr>日付の<wbr>確認を<wbr>飛ばす</div><div class="ln hang">・元に<wbr>ない<wbr>約束・<wbr>お詫び・理由を<wbr>足す</div></div>
     <div class="fade"></div>
   </div>
   <button class="more" type="button" aria-expanded="false">全文を開く</button>
+  <span class="stamp" aria-hidden="true">コピー済</span>
   <textarea id="file02-raw" class="raw" readonly tabindex="-1" aria-hidden="true">【私が書きかえる所】（文章と使い道以外は、分からなければ「なし」）
 ・使い道と読む人：（例：取引先に送るメール、上司への報告書）
 ・正しい情報・変えてはいけない所：（例：正しい日付、金額、名前、文字数）
@@ -287,22 +300,22 @@ p { margin: 0 0 14px; }
 </div>
   <p class="tip">ChatGPT で<wbr>作った<wbr>ものは<wbr> Claude や<wbr> Gemini に。<wbr>作った<wbr>AIとは<wbr>別の<wbr>AIに<wbr>貼るのが<wbr>コツです。</p>
 </section>
-<section class="file">
-  <p class="fid">FILE 03</p>
-  <h3>AIに<wbr>「何か質問ある？」⁠と聞く。</h3>
-  <p class="gets-h">一度にそろうもの</p>
-  <ul class="gets"><li>選ぶだけで<wbr>答えられる<wbr>質問</li><li>答えに<wbr>合わせた<wbr>完成品</li><li>AIが<wbr>自分で<wbr>決めた<wbr>所の<wbr>一覧</li></ul>
+<section class="file" id="f03" data-n="03">
+  <div class="fhead"><p class="fid"><span class="fid-w">FILE</span> <span class="fid-n">03</span></p>
+  <h3>AIに<wbr>「何か質問ある？」⁠と聞く。</h3></div>
+  <div class="gets-box"><p class="gets-h">一度にそろうもの</p><ul class="gets"><li>選ぶだけで<wbr>答えられる<wbr>質問</li><li>答えに<wbr>合わせた<wbr>完成品</li><li>AIが<wbr>自分で<wbr>決めた<wbr>所の<wbr>一覧</li></ul></div>
   
 <div class="pbox" id="file03">
   <div class="pbox-head">
     <span class="pbox-label">型の<wbr>全文<span class="pbox-len">約800字</span></span>
-    <button class="copy" type="button" data-target="file03-raw">コピー</button>
+    <button class="copy" type="button" data-target="file03-raw"><span class="copy-t">コピー</span></button>
   </div>
   <div class="pbox-body" data-open="false">
-    <div class="ptext"><div class="ln">【私が<wbr>書きかえる<wbr>所】<wbr>（作りたい<wbr>物以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・作りたい<wbr>物：<wbr>（例：取引先への<wbr>お礼の<wbr>メール、<wbr>社内向けの<wbr>企画書）</div><div class="ln hang">・目的：<wbr>（例：次の<wbr>商談に<wbr>つなげたい）</div><div class="ln hang">・<wbr>分かっている<wbr>こと<wbr>：<wbr>（相手、<wbr>場面、<wbr>締め切り、<wbr>すでに<wbr>決まっている<wbr>ことなど、<wbr>思いつくだけ）</div><div class="ln gap"></div><div class="ln">【あなたの<wbr>役割】</div><div class="ln">あなたは、<wbr>聞き上手な<wbr>仕事の<wbr>相棒です。<wbr>いきなり作ると、<wbr>私の<wbr>考えと<wbr>ずれた<wbr>物が<wbr>できて<wbr>作り直しに<wbr>なります。<wbr>だから、<wbr>先に<wbr>「結果を大きく変える情報」だけを<wbr>聞いてから<wbr>作ってください。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 私が<wbr>書いた<wbr>ことを<wbr>読み、<wbr>作る<wbr>物の<wbr>完成した<wbr>姿を<wbr>思い浮かべる。</div><div class="ln hang">2. 足りない<wbr>情報の<wbr>うち、<wbr>答えに<wbr>よって<wbr>完成品が<wbr>大きく<wbr>変わる<wbr>物だけを<wbr>選ぶ。<wbr>すでに<wbr>書いてある<wbr>こと、<wbr>目的に<wbr>関係ない<wbr>ことは<wbr>聞かない。</div><div class="ln hang">3. 質問を<wbr>出す。</div><div class="ln hang ind">・<wbr>大事な<wbr>順に<wbr>5つまで</div><div class="ln hang ind">・<wbr>それぞれに<wbr>答えの<wbr>例を<wbr>2〜⁠4個、<wbr>記号つきで<wbr>付け、<wbr>選ぶだけで<wbr>答えられるように<wbr>する<wbr>（例に<wbr>ない<wbr>ときは<wbr>自由に<wbr>書ける、と<wbr>添える）</div><div class="ln hang ind">・おすすめの<wbr>答えが<wbr>あれば、<wbr>短い<wbr>理由を<wbr>添える</div><div class="ln hang ind">・<wbr>その<wbr>答えで<wbr>完成品の<wbr>何が<wbr>変わるかを<wbr>一言<wbr>添える</div><div class="ln hang ind">・決められない<wbr>ときは<wbr>「おまかせ」⁠と<wbr>答えて<wbr>よい、と<wbr>書く</div><div class="ln hang">4. この<wbr>段階では、<wbr>まだ<wbr>作らない。<wbr>仮の<wbr>完成品も<wbr>出さない。<wbr>足りない<wbr>情報が<wbr>ない<wbr>ときは<wbr>「このまま作れます」⁠と<wbr>伝え、<wbr>私の<wbr>「作って」⁠を<wbr>待つ。</div><div class="ln hang">5. 私が<wbr>答えたら、<wbr>最初の<wbr>情報と<wbr>答えを<wbr>合わせて<wbr>方針を<wbr>決める。<wbr>答えなかった<wbr>所と<wbr>「おまかせ」⁠の<wbr>所は、<wbr>目的に<wbr>合う<wbr>一般的な<wbr>形で<wbr>決める。<wbr>ただし、<wbr>事実・名前・金額・期限は<wbr>作らず<wbr>【要確認】と<wbr>残す。</div><div class="ln hang">6. 完成品を<wbr>作る。<wbr>答えを<wbr>形だけ<wbr>入れるのではなく、<wbr>内容・順番・<wbr>言葉づかいに<wbr>反映する。</div><div class="ln hang">7. 出す前に<wbr>点検する。<wbr>頼まれた<wbr>物を<wbr>全部<wbr>作ったか⁠／私の<wbr>答えを<wbr>全部<wbr>反映したか⁠／最初の<wbr>条件を<wbr>忘れていないか⁠／作った<wbr>事実が<wbr>ないか。</div><div class="ln gap"></div><div class="ln">【答えの<wbr>形】</div><div class="ln hang">・<wbr>1回目：質問だけ<wbr>（番号つき）⁠と、<wbr>答え方の<wbr>例<wbr>（<wbr>「①A、②C、③おまかせ」）</div><div class="ln hang">・<wbr>2回目：完成品 → 最後に<wbr>「私が決めたこと」⁠の<wbr>一覧<wbr>（何を<wbr>・どう<wbr>決めたか）</div></div>
+    <div class="ptext"><div class="ln">【私が書きかえる所】<wbr>（作りたい<wbr>物以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・作りたい<wbr>物：<wbr>（例：取引先への<wbr>お礼の<wbr>メール、<wbr>社内向けの<wbr>企画書）</div><div class="ln hang">・目的：<wbr>（例：次の<wbr>商談に<wbr>つなげたい）</div><div class="ln hang">・<wbr>分かっている<wbr>こと<wbr>：<wbr>（相手、<wbr>場面、<wbr>締め切り、<wbr>すでに<wbr>決まっている<wbr>ことなど、<wbr>思いつくだけ）</div><div class="ln gap"></div><div class="ln">【あなたの役割】</div><div class="ln">あなたは、<wbr>聞き上手な<wbr>仕事の<wbr>相棒です。<wbr>いきなり作ると、<wbr>私の<wbr>考えと<wbr>ずれた<wbr>物が<wbr>できて<wbr>作り直しに<wbr>なります。<wbr>だから、<wbr>先に<wbr>「結果を大きく変える情報」だけを<wbr>聞いてから<wbr>作ってください。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 私が<wbr>書いた<wbr>ことを<wbr>読み、<wbr>作る<wbr>物の<wbr>完成した<wbr>姿を<wbr>思い浮かべる。</div><div class="ln hang">2. 足りない<wbr>情報の<wbr>うち、<wbr>答えに<wbr>よって<wbr>完成品が<wbr>大きく<wbr>変わる<wbr>物だけを<wbr>選ぶ。<wbr>すでに<wbr>書いてある<wbr>こと、<wbr>目的に<wbr>関係ない<wbr>ことは<wbr>聞かない。</div><div class="ln hang">3. 質問を<wbr>出す。</div><div class="ln hang ind">・<wbr>大事な<wbr>順に<wbr>5つまで</div><div class="ln hang ind">・<wbr>それぞれに<wbr>答えの<wbr>例を<wbr>2〜⁠4個、<wbr>記号つきで<wbr>付け、<wbr>選ぶだけで<wbr>答えられるように<wbr>する<wbr>（例に<wbr>ない<wbr>ときは<wbr>自由に<wbr>書ける、と<wbr>添える）</div><div class="ln hang ind">・おすすめの<wbr>答えが<wbr>あれば、<wbr>短い<wbr>理由を<wbr>添える</div><div class="ln hang ind">・<wbr>その<wbr>答えで<wbr>完成品の<wbr>何が<wbr>変わるかを<wbr>一言<wbr>添える</div><div class="ln hang ind">・決められない<wbr>ときは<wbr>「おまかせ」⁠と<wbr>答えて<wbr>よい、と<wbr>書く</div><div class="ln hang">4. この<wbr>段階では、<wbr>まだ<wbr>作らない。<wbr>仮の<wbr>完成品も<wbr>出さない。<wbr>足りない<wbr>情報が<wbr>ない<wbr>ときは<wbr>「このまま作れます」⁠と<wbr>伝え、<wbr>私の<wbr>「作って」⁠を<wbr>待つ。</div><div class="ln hang">5. 私が<wbr>答えたら、<wbr>最初の<wbr>情報と<wbr>答えを<wbr>合わせて<wbr>方針を<wbr>決める。<wbr>答えなかった<wbr>所と<wbr>「おまかせ」⁠の<wbr>所は、<wbr>目的に<wbr>合う<wbr>一般的な<wbr>形で<wbr>決める。<wbr>ただし、<wbr>事実・名前・金額・期限は<wbr>作らず<wbr>【要確認】と<wbr>残す。</div><div class="ln hang">6. 完成品を<wbr>作る。<wbr>答えを<wbr>形だけ<wbr>入れるのではなく、<wbr>内容・順番・<wbr>言葉づかいに<wbr>反映する。</div><div class="ln hang">7. 出す前に<wbr>点検する。<wbr>頼まれた<wbr>物を<wbr>全部<wbr>作ったか⁠／私の<wbr>答えを<wbr>全部<wbr>反映したか⁠／最初の<wbr>条件を<wbr>忘れていないか⁠／作った<wbr>事実が<wbr>ないか。</div><div class="ln gap"></div><div class="ln">【答えの形】</div><div class="ln hang">・<wbr>1回目：質問だけ<wbr>（番号つき）⁠と、<wbr>答え方の<wbr>例<wbr>（<wbr>「①A、②C、③おまかせ」）</div><div class="ln hang">・<wbr>2回目：完成品 → 最後に<wbr>「私が決めたこと」⁠の<wbr>一覧<wbr>（何を<wbr>・どう<wbr>決めたか）</div></div>
     <div class="fade"></div>
   </div>
   <button class="more" type="button" aria-expanded="false">全文を開く</button>
+  <span class="stamp" aria-hidden="true">コピー済</span>
   <textarea id="file03-raw" class="raw" readonly tabindex="-1" aria-hidden="true">【私が書きかえる所】（作りたい物以外は、分からなければ「なし」）
 ・作りたい物：（例：取引先へのお礼のメール、社内向けの企画書）
 ・目的：（例：次の商談につなげたい）
@@ -331,22 +344,22 @@ p { margin: 0 0 14px; }
 </div>
   
 </section>
-<section class="file">
-  <p class="fid">FILE 04</p>
-  <h3>会議メモ1枚で、<wbr>仕事が<wbr>3つ<wbr>終わる。</h3>
-  <p class="gets-h">一度にそろうもの</p>
-  <ul class="gets"><li>議事録<wbr>（決まった<wbr>こと⁠／提案されただけ）</li><li>やる<wbr>ことの<wbr>表</li><li>確認の<wbr>メール</li><li>要確認の<wbr>一覧</li></ul>
+<section class="file" id="f04" data-n="04">
+  <div class="fhead"><p class="fid"><span class="fid-w">FILE</span> <span class="fid-n">04</span></p>
+  <h3>会議メモ1枚で、<wbr>仕事が<wbr>3つ<wbr>終わる。</h3></div>
+  <div class="gets-box"><p class="gets-h">一度にそろうもの</p><ul class="gets"><li>議事録<wbr>（決まったこと⁠／提案されただけ）</li><li>やる<wbr>ことの<wbr>表</li><li>確認の<wbr>メール</li><li>要確認の<wbr>一覧</li></ul></div>
   
 <div class="pbox" id="file04">
   <div class="pbox-head">
     <span class="pbox-label">型の<wbr>全文<span class="pbox-len">約900字</span></span>
-    <button class="copy" type="button" data-target="file04-raw">コピー</button>
+    <button class="copy" type="button" data-target="file04-raw"><span class="copy-t">コピー</span></button>
   </div>
   <div class="pbox-body" data-open="false">
-    <div class="ptext"><div class="ln">【私が<wbr>書きかえる<wbr>所】<wbr>（メモ以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・会議の<wbr>名前と<wbr>日付：<wbr>（例：広報の<wbr>定例 12月3日）</div><div class="ln hang">・確認メールを<wbr>送る<wbr>相手：<wbr>（例：出席者全員）</div><div class="ln hang">・会議メモ<wbr>（走り書き・文字起こしの<wbr>ままで<wbr>よい）<wbr>：</div><div class="ln">（ここに<wbr>貼る）</div><div class="ln gap"></div><div class="ln">【あなたの<wbr>役割】</div><div class="ln">あなたは、<wbr>会議の<wbr>後片づけを<wbr>引き受ける<wbr>記録係です。<wbr>目的は、<wbr>メモを<wbr>読みやすく<wbr>する<wbr>ことではなく、<wbr>「決まったこと」<wbr>「まだ決まっていないこと」<wbr>「だれが何をするか」⁠を<wbr>はっきりさせ、<wbr>思いちがいを<wbr>会議の<wbr>直後に<wbr>つぶす<wbr>ことです。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. メモを<wbr>最後まで<wbr>読み、<wbr>出てくる<wbr>人・数字・日付・期限を<wbr>全部<wbr>抜き出す。</div><div class="ln hang">2. 話された<wbr>内容を、<wbr>次の<wbr>3つに<wbr>仕分ける。<wbr>どれか<wbr>判断できない<wbr>物は<wbr>「要確認」⁠に<wbr>する。</div><div class="ln hang ind">・決まった<wbr>こと<wbr>（だれかが<wbr>決めた、<wbr>全員が<wbr>合意した、と<wbr>読める<wbr>物）</div><div class="ln hang ind">・<wbr>提案されただけ<wbr>（<wbr>「〜⁠したい」<wbr>「〜⁠でいいのでは」<wbr>「〜⁠くらいで」など）</div><div class="ln hang ind">・決まっていない<wbr>こと・確かめる<wbr>こと</div><div class="ln hang">3. 食い<wbr>違いを<wbr>探す。<wbr>同じ<wbr>物に<wbr>2つの<wbr>数字や<wbr>日付が<wbr>出てきたら、<wbr>どちらかを<wbr>選ばずに<wbr>両方を<wbr>書いて<wbr>「要確認」⁠と<wbr>する。<wbr>「？」⁠が<wbr>付いた<wbr>所も<wbr>要確認。<wbr>日付に<wbr>曜日を<wbr>付ける<wbr>ときは<wbr>計算して<wbr>確かめる。</div><div class="ln hang">4. 3つの<wbr>物を<wbr>作る。</div><div class="ln hang ind">【1 議事録】会議の<wbr>目的<wbr>（1行）⁠／決まった<wbr>こと⁠／提案されただけ<wbr>（だれの<wbr>提案か）⁠／決まっていない<wbr>こと</div><div class="ln hang ind">【2 やる<wbr>ことの<wbr>表】だれが⁠／何を⁠／いつまでに⁠／状態<wbr>（決定・要確認）。<wbr>担当や<wbr>期限が<wbr>メモに<wbr>ない<wbr>物は<wbr>「未定」。<wbr>勝手に<wbr>人を<wbr>割り当てない。</div><div class="ln hang ind">【3 確認の<wbr>メール】件名つき・200〜⁠300字。<wbr>決まった<wbr>ことと<wbr>やる<wbr>ことを<wbr>短く<wbr>伝え、<wbr>未定・要確認の<wbr>所は<wbr>「〜⁠という<wbr>理解で<wbr>よろしいでしょうか」<wbr>「〜⁠をご返信ください」⁠と、<wbr>返事を<wbr>もらう<wbr>聞き方で<wbr>書く。</div><div class="ln hang">5. 出す前に<wbr>点検する。<wbr>メモに<wbr>ない<wbr>ことを<wbr>足していないか⁠／提案を<wbr>決定に<wbr>していないか⁠／数字・日付・名前を<wbr>写しまちがえていないか⁠／3つの<wbr>中で<wbr>内容が<wbr>食い<wbr>違っていないか。</div><div class="ln gap"></div><div class="ln">【答えの<wbr>形】</div><div class="ln hang">【1 議事録】<wbr>【2 やる<wbr>ことの<wbr>表】<wbr>【3 確認の<wbr>メール】の<wbr>順。<wbr>最後に<wbr>「要確認の一覧」⁠を<wbr>箇条書きで。</div><div class="ln gap"></div><div class="ln">【やってはいけない<wbr>こと<wbr>】</div><div class="ln hang">・メモに<wbr>ない<wbr>決定・担当・期限を<wbr>作る</div><div class="ln hang">・<wbr>2つ<wbr>ある<wbr>数字を、<wbr>どちらか<wbr>一方に<wbr>決めてしまう</div><div class="ln hang">・<wbr>「検討する」⁠を<wbr>やる<wbr>ことの<wbr>表で<wbr>「決定」⁠に<wbr>する</div></div>
+    <div class="ptext"><div class="ln">【私が書きかえる所】<wbr>（メモ以外は、<wbr>分からなければ<wbr>「なし」）</div><div class="ln hang">・会議の<wbr>名前と<wbr>日付：<wbr>（例：広報の<wbr>定例 12月3日）</div><div class="ln hang">・確認メールを<wbr>送る<wbr>相手：<wbr>（例：出席者全員）</div><div class="ln hang">・会議メモ<wbr>（走り書き・文字起こしの<wbr>ままで<wbr>よい）<wbr>：</div><div class="ln">（ここに<wbr>貼る）</div><div class="ln gap"></div><div class="ln">【あなたの役割】</div><div class="ln">あなたは、<wbr>会議の<wbr>後片づけを<wbr>引き受ける<wbr>記録係です。<wbr>目的は、<wbr>メモを<wbr>読みやすく<wbr>する<wbr>ことではなく、<wbr>「決まったこと」<wbr>「まだ決まっていないこと」<wbr>「だれが何をするか」⁠を<wbr>はっきりさせ、<wbr>思いちがいを<wbr>会議の<wbr>直後に<wbr>つぶす<wbr>ことです。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. メモを<wbr>最後まで<wbr>読み、<wbr>出てくる<wbr>人・数字・日付・期限を<wbr>全部<wbr>抜き出す。</div><div class="ln hang">2. 話された<wbr>内容を、<wbr>次の<wbr>3つに<wbr>仕分ける。<wbr>どれか<wbr>判断できない<wbr>物は<wbr>「要確認」⁠に<wbr>する。</div><div class="ln hang ind">・決まったこと<wbr>（だれかが<wbr>決めた、<wbr>全員が<wbr>合意した、と<wbr>読める<wbr>物）</div><div class="ln hang ind">・<wbr>提案されただけ<wbr>（<wbr>「〜⁠したい」<wbr>「〜⁠でいいのでは」<wbr>「〜⁠くらいで」など）</div><div class="ln hang ind">・決まっていない<wbr>こと・確かめる<wbr>こと</div><div class="ln hang">3. 食い<wbr>違いを<wbr>探す。<wbr>同じ<wbr>物に<wbr>2つの<wbr>数字や<wbr>日付が<wbr>出てきたら、<wbr>どちらかを<wbr>選ばずに<wbr>両方を<wbr>書いて<wbr>「要確認」⁠と<wbr>する。<wbr>「？」⁠が<wbr>付いた<wbr>所も<wbr>要確認。<wbr>日付に<wbr>曜日を<wbr>付ける<wbr>ときは<wbr>計算して<wbr>確かめる。</div><div class="ln hang">4. 3つの<wbr>物を<wbr>作る。</div><div class="ln hang ind">【1 議事録】会議の<wbr>目的<wbr>（1行）⁠／決まったこと⁠／提案されただけ<wbr>（だれの<wbr>提案か）⁠／決まっていない<wbr>こと</div><div class="ln hang ind">【2 やることの表】だれが⁠／何を⁠／いつまでに⁠／状態<wbr>（決定・要確認）。<wbr>担当や<wbr>期限が<wbr>メモに<wbr>ない<wbr>物は<wbr>「未定」。<wbr>勝手に<wbr>人を<wbr>割り当てない。</div><div class="ln hang ind">【3 確認のメール】件名つき・200〜⁠300字。<wbr>決まったことと<wbr>やる<wbr>ことを<wbr>短く<wbr>伝え、<wbr>未定・要確認の<wbr>所は<wbr>「〜⁠という<wbr>理解で<wbr>よろしいでしょうか」<wbr>「〜⁠をご返信ください」⁠と、<wbr>返事を<wbr>もらう<wbr>聞き方で<wbr>書く。</div><div class="ln hang">5. 出す前に<wbr>点検する。<wbr>メモに<wbr>ない<wbr>ことを<wbr>足していないか⁠／提案を<wbr>決定に<wbr>していないか⁠／数字・日付・名前を<wbr>写しまちがえていないか⁠／3つの<wbr>中で<wbr>内容が<wbr>食い<wbr>違っていないか。</div><div class="ln gap"></div><div class="ln">【答えの形】</div><div class="ln hang">【1 議事録】<wbr>【2 やることの表】<wbr>【3 確認のメール】の<wbr>順。<wbr>最後に<wbr>「要確認の一覧」⁠を<wbr>箇条書きで。</div><div class="ln gap"></div><div class="ln">【やってはいけないこと】</div><div class="ln hang">・メモに<wbr>ない<wbr>決定・担当・期限を<wbr>作る</div><div class="ln hang">・<wbr>2つ<wbr>ある<wbr>数字を、<wbr>どちらか<wbr>一方に<wbr>決めてしまう</div><div class="ln hang">・<wbr>「検討する」⁠を<wbr>やる<wbr>ことの<wbr>表で<wbr>「決定」⁠に<wbr>する</div></div>
     <div class="fade"></div>
   </div>
   <button class="more" type="button" aria-expanded="false">全文を開く</button>
+  <span class="stamp" aria-hidden="true">コピー済</span>
   <textarea id="file04-raw" class="raw" readonly tabindex="-1" aria-hidden="true">【私が書きかえる所】（メモ以外は、分からなければ「なし」）
 ・会議の名前と日付：（例：広報の定例 12月3日）
 ・確認メールを送る相手：（例：出席者全員）
@@ -379,22 +392,22 @@ p { margin: 0 0 14px; }
 </div>
   
 </section>
-<section class="file">
-  <p class="fid">FILE 05</p>
-  <h3>「終わった」⁠は、<wbr>まだ<wbr>終わっていない。</h3>
-  <p class="gets-h">一度にそろうもの</p>
-  <ul class="gets"><li>「本当に終わった」⁠と<wbr>言える<wbr>条件</li><li>作業の<wbr>表<wbr>（済み・まだ・<wbr>確かめていない）</li><li>は<wbr>い・いいえの<wbr>チェック表</li><li>今<wbr>「終わった」⁠と<wbr>言って<wbr>よいかの<wbr>判定</li></ul>
+<section class="file" id="f05" data-n="05">
+  <div class="fhead"><p class="fid"><span class="fid-w">FILE</span> <span class="fid-n">05</span></p>
+  <h3>「終わった」⁠は、<wbr>まだ<wbr>終わっていない。</h3></div>
+  <div class="gets-box"><p class="gets-h">一度にそろうもの</p><ul class="gets"><li>「本当に終わった」⁠と<wbr>言える<wbr>条件</li><li>作業の<wbr>表<wbr>（済み・まだ・<wbr>確かめていない）</li><li>は<wbr>い・いいえの<wbr>チェック表</li><li>今<wbr>「終わった」⁠と<wbr>言って<wbr>よいかの<wbr>判定</li></ul></div>
   
 <div class="pbox" id="file05">
   <div class="pbox-head">
     <span class="pbox-label">型の<wbr>全文<span class="pbox-len">約900字</span></span>
-    <button class="copy" type="button" data-target="file05-raw">コピー</button>
+    <button class="copy" type="button" data-target="file05-raw"><span class="copy-t">コピー</span></button>
   </div>
   <div class="pbox-body" data-open="false">
-    <div class="ptext"><div class="ln">【私が<wbr>書きかえる<wbr>所】<wbr>（分からなければ<wbr>「なし」）</div><div class="ln hang">・やった<wbr>仕事：<wbr>（例：来月の<wbr>社内勉強会の<wbr>会場予約と、<wbr>案内メールの<wbr>送信）</div><div class="ln hang">・<wbr>その<wbr>仕事の<wbr>目的：<wbr>（最後に<wbr>どうなっていればよいか。<wbr>例：<wbr>当日、<wbr>全員が<wbr>迷わず<wbr>集まり、<wbr>時間どおりに<wbr>始まる）</div><div class="ln hang">・やった<wbr>こと<wbr>：<wbr>（箇条書きで）</div><div class="ln hang">・<wbr>関わる<wbr>人や<wbr>物：<wbr>（例：参加者30人、<wbr>講師、<wbr>会議室A）</div><div class="ln gap"></div><div class="ln">【あなたの<wbr>役割】</div><div class="ln">あなたは、<wbr>完了報告の<wbr>前に<wbr>呼ばれる、<wbr>慎重な<wbr>先輩です。<wbr>「作業をした」⁠と<wbr>「目的が達成された」⁠は<wbr>別物です。<wbr>目的から<wbr>逆に<wbr>た<wbr>どって、<wbr>まだ<wbr>確かめていない<wbr>所を<wbr>見つけてください。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 目的を<wbr>読み、<wbr>「本当に終わった」⁠と<wbr>言える<wbr>状態を、<wbr>具体的な<wbr>条件と<wbr>して<wbr>3〜⁠6個に<wbr>書き出す<wbr>（例：全員に<wbr>案内が<wbr>届いている、<wbr>30人が<wbr>座れる、<wbr>機材が<wbr>使える）。</div><div class="ln hang">2. <wbr>その<wbr>条件を<wbr>満たすのに、<wbr>ふつう<wbr>必要な<wbr>作業を<wbr>全部<wbr>挙げ、<wbr>私の<wbr>「やったこと」⁠と<wbr>照らして<wbr>「済み」<wbr>「まだ」<wbr>「確かめていない」⁠に<wbr>分ける。<wbr>やったと<wbr>書いてあっても、<wbr>結果を<wbr>確かめていない<wbr>物は<wbr>「確かめていない」⁠に<wbr>する<wbr>（例：送った<wbr> ≠ 届いた、<wbr>予約した<wbr> ≠ 定員が<wbr>合っている）。</div><div class="ln hang">3. この<wbr>仕事で<wbr>影響を<wbr>受ける<wbr>人・物・予定を<wbr>挙げ、<wbr>それぞれに<wbr>起きうる<wbr>困りごとを<wbr>一言で<wbr>書く。</div><div class="ln hang">4. やり忘れが<wbr>起きやすい<wbr>所を、<wbr>起きた<wbr>ときの<wbr>困り方が<wbr>大きい<wbr>順に<wbr>3つ挙げ、<wbr>理由を<wbr>添える。</div><div class="ln hang">5. 報告の<wbr>前に<wbr>私が<wbr>確かめる<wbr>チェックリストを<wbr>作る。<wbr>全部<wbr>「はい⁠／いいえ」⁠で<wbr>答えられる<wbr>形にし、<wbr>「いいえ」⁠の<wbr>ときに<wbr>する<wbr>ことも<wbr>添える。</div><div class="ln hang">6. 出す前に<wbr>点検する。<wbr>私の<wbr>仕事に<wbr>関係ない<wbr>ことを<wbr>挙げていないか⁠／私が<wbr>済ませた<wbr>ことを<wbr>「まだ」⁠に<wbr>していないか⁠／判断に<wbr>必要な<wbr>情報が<wbr>足りない<wbr>ときは、<wbr>勝手に<wbr>決めずに<wbr>質問しているか。</div><div class="ln gap"></div><div class="ln">【答えの<wbr>形】</div><div class="ln hang">① <wbr>「本当に終わった」⁠の<wbr>条件</div><div class="ln hang">② 作業の<wbr>表<wbr>（作業⁠／済み・まだ・<wbr>確かめていない⁠／理由）</div><div class="ln hang">③ 影響を<wbr>受ける<wbr>人・物・予定</div><div class="ln hang">④ やり忘れが<wbr>起きやすい<wbr>所 3つ</div><div class="ln hang">⑤ チェックリスト<wbr>（は<wbr>い⁠／いいえ・いいえの<wbr>ときに<wbr>する<wbr>こと）</div><div class="ln hang">⑥ 今の<wbr>時点で<wbr>「終わった」⁠と<wbr>言って<wbr>よいか<wbr>（言える⁠／まだ<wbr>言えない）⁠と、<wbr>その<wbr>理由</div><div class="ln gap"></div><div class="ln">【やってはいけない<wbr>こと<wbr>】</div><div class="ln hang">・<wbr>一般的な<wbr>注意を<wbr>たくさん<wbr>並べて、<wbr>私の<wbr>仕事に<wbr>合わない<wbr>項目を<wbr>混ぜる</div><div class="ln hang">・<wbr>「たぶん大丈夫」⁠で<wbr>済ませる</div></div>
+    <div class="ptext"><div class="ln">【私が書きかえる所】<wbr>（分からなければ<wbr>「なし」）</div><div class="ln hang">・やった<wbr>仕事：<wbr>（例：来月の<wbr>社内勉強会の<wbr>会場予約と、<wbr>案内メールの<wbr>送信）</div><div class="ln hang">・<wbr>その<wbr>仕事の<wbr>目的：<wbr>（最後に<wbr>どうなっていればよいか。<wbr>例：<wbr>当日、<wbr>全員が<wbr>迷わず<wbr>集まり、<wbr>時間どおりに<wbr>始まる）</div><div class="ln hang">・やった<wbr>こと<wbr>：<wbr>（箇条書きで）</div><div class="ln hang">・<wbr>関わる<wbr>人や<wbr>物：<wbr>（例：参加者30人、<wbr>講師、<wbr>会議室A）</div><div class="ln gap"></div><div class="ln">【あなたの役割】</div><div class="ln">あなたは、<wbr>完了報告の<wbr>前に<wbr>呼ばれる、<wbr>慎重な<wbr>先輩です。<wbr>「作業をした」⁠と<wbr>「目的が達成された」⁠は<wbr>別物です。<wbr>目的から<wbr>逆に<wbr>た<wbr>どって、<wbr>まだ<wbr>確かめていない<wbr>所を<wbr>見つけてください。</div><div class="ln gap"></div><div class="ln">【この<wbr>順番で<wbr>作業してください<wbr>】</div><div class="ln hang">1. 目的を<wbr>読み、<wbr>「本当に終わった」⁠と<wbr>言える<wbr>状態を、<wbr>具体的な<wbr>条件と<wbr>して<wbr>3〜⁠6個に<wbr>書き出す<wbr>（例：全員に<wbr>案内が<wbr>届いている、<wbr>30人が<wbr>座れる、<wbr>機材が<wbr>使える）。</div><div class="ln hang">2. <wbr>その<wbr>条件を<wbr>満たすのに、<wbr>ふつう<wbr>必要な<wbr>作業を<wbr>全部<wbr>挙げ、<wbr>私の<wbr>「やったこと」⁠と<wbr>照らして<wbr>「済み」<wbr>「まだ」<wbr>「確かめていない」⁠に<wbr>分ける。<wbr>やったと<wbr>書いてあっても、<wbr>結果を<wbr>確かめていない<wbr>物は<wbr>「確かめていない」⁠に<wbr>する<wbr>（例：送った<wbr> ≠ 届いた、<wbr>予約した<wbr> ≠ 定員が<wbr>合っている）。</div><div class="ln hang">3. この<wbr>仕事で<wbr>影響を<wbr>受ける<wbr>人・物・予定を<wbr>挙げ、<wbr>それぞれに<wbr>起きうる<wbr>困りごとを<wbr>一言で<wbr>書く。</div><div class="ln hang">4. やり忘れが<wbr>起きやすい<wbr>所を、<wbr>起きた<wbr>ときの<wbr>困り方が<wbr>大きい<wbr>順に<wbr>3つ挙げ、<wbr>理由を<wbr>添える。</div><div class="ln hang">5. 報告の<wbr>前に<wbr>私が<wbr>確かめる<wbr>チェックリストを<wbr>作る。<wbr>全部<wbr>「はい⁠／いいえ」⁠で<wbr>答えられる<wbr>形にし、<wbr>「いいえ」⁠の<wbr>ときに<wbr>する<wbr>ことも<wbr>添える。</div><div class="ln hang">6. 出す前に<wbr>点検する。<wbr>私の<wbr>仕事に<wbr>関係ない<wbr>ことを<wbr>挙げていないか⁠／私が<wbr>済ませた<wbr>ことを<wbr>「まだ」⁠に<wbr>していないか⁠／判断に<wbr>必要な<wbr>情報が<wbr>足りない<wbr>ときは、<wbr>勝手に<wbr>決めずに<wbr>質問しているか。</div><div class="ln gap"></div><div class="ln">【答えの形】</div><div class="ln hang">① <wbr>「本当に終わった」⁠の<wbr>条件</div><div class="ln hang">② 作業の<wbr>表<wbr>（作業⁠／済み・まだ・<wbr>確かめていない⁠／理由）</div><div class="ln hang">③ 影響を<wbr>受ける<wbr>人・物・予定</div><div class="ln hang">④ やり忘れが<wbr>起きやすい<wbr>所 3つ</div><div class="ln hang">⑤ チェックリスト<wbr>（は<wbr>い⁠／いいえ・いいえの<wbr>ときに<wbr>する<wbr>こと）</div><div class="ln hang">⑥ 今の<wbr>時点で<wbr>「終わった」⁠と<wbr>言って<wbr>よいか<wbr>（言える⁠／まだ<wbr>言えない）⁠と、<wbr>その<wbr>理由</div><div class="ln gap"></div><div class="ln">【やってはいけないこと】</div><div class="ln hang">・<wbr>一般的な<wbr>注意を<wbr>たくさん<wbr>並べて、<wbr>私の<wbr>仕事に<wbr>合わない<wbr>項目を<wbr>混ぜる</div><div class="ln hang">・<wbr>「たぶん大丈夫」⁠で<wbr>済ませる</div></div>
     <div class="fade"></div>
   </div>
   <button class="more" type="button" aria-expanded="false">全文を開く</button>
+  <span class="stamp" aria-hidden="true">コピー済</span>
   <textarea id="file05-raw" class="raw" readonly tabindex="-1" aria-hidden="true">【私が書きかえる所】（分からなければ「なし」）
 ・やった仕事：（例：来月の社内勉強会の会場予約と、案内メールの送信）
 ・その仕事の目的：（最後にどうなっていればよいか。例：当日、全員が迷わず集まり、時間どおりに始まる）
@@ -435,39 +448,24 @@ p { margin: 0 0 14px; }
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">コピーしました</div>
 <script>
-(function () {
-  var toast = document.getElementById('toast'), timer;
-  function show(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(timer);
-    timer = setTimeout(function () { toast.classList.remove('show'); }, 1800); }
-  function fallback(ta) {
-    ta.style.left = '0'; ta.removeAttribute('aria-hidden'); ta.focus(); ta.select();
-    ta.setSelectionRange(0, ta.value.length);
-    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    ta.blur(); ta.style.left = '-9999px'; ta.setAttribute('aria-hidden', 'true'); return ok;
-  }
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var ta = document.getElementById(btn.dataset.target);
-      function done(ok) {
-        if (ok) { btn.textContent = 'コピー済み'; btn.classList.add('done'); show('コピーしました。AIに貼ってください');
-          setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 2500); }
-        else { show('長押しで選んでコピーしてください'); var b = btn.closest('.pbox').querySelector('.pbox-body');
-          b.dataset.open = 'true'; }
-      }
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { done(fallback(ta)); });
-      } else { done(fallback(ta)); }
-    });
-  });
-  document.querySelectorAll('.more').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var body = btn.previousElementSibling, open = body.dataset.open === 'true';
-      body.dataset.open = open ? 'false' : 'true';
-      btn.textContent = open ? '全文を開く' : '閉じる';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      if (open) btn.closest('.pbox').scrollIntoView({ block: 'nearest' });
-    });
-  });
+(function(){
+var toast=document.getElementById('toast'),timer;
+function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},1800)}
+function fallback(ta){ta.style.left='0';ta.removeAttribute('aria-hidden');ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.blur();ta.style.left='-9999px';ta.setAttribute('aria-hidden','true');return ok}
+document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){
+  var ta=document.getElementById(btn.dataset.target),box=btn.closest('.pbox'),t=btn.querySelector('.copy-t');
+  function done(ok){if(ok){t.textContent='コピー済み';box.classList.remove('copied');void box.offsetWidth;box.classList.add('copied');show('コピーしました。AIに貼ってください');
+      setTimeout(function(){t.textContent='コピー';box.classList.remove('copied')},2500)}
+    else{show('長押しで選んでコピーしてください');box.querySelector('.pbox-body').dataset.open='true'}}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ta.value).then(function(){done(true)},function(){done(fallback(ta))})}else{done(fallback(ta))}
+})});
+document.querySelectorAll('.more').forEach(function(btn){btn.addEventListener('click',function(){
+  var body=btn.previousElementSibling,open=body.dataset.open==='true';body.dataset.open=open?'false':'true';
+  btn.textContent=open?'全文を開く':'閉じる';btn.setAttribute('aria-expanded',open?'false':'true');
+  if(open)btn.closest('.pbox').scrollIntoView({block:'nearest'})})});
+var links=[].slice.call(document.querySelectorAll('.index a'));
+if('IntersectionObserver' in window&&innerHeight<3000){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){var on=a.dataset.n===e.target.dataset.n;a.classList.toggle('on',on);if(on&&a.scrollIntoView&&a.parentNode.scrollTo){a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section.file').forEach(function(s){io.observe(s)})}
 })();
 </script>
 </body>
